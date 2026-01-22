@@ -1,0 +1,128 @@
+<link rel="stylesheet" href="assets/css/plats.css">
+
+<div class="header-page">
+    <h1><span class="material-symbols-rounded">menu_book</span> Carte Digitale</h1>
+    <p>Découvrez notre sélection culinaire préparée avec passion</p>
+</div>
+
+<!-- Barre de recherche stylisée -->
+<div class="search-container">
+    <div class="search-input-wrapper">
+        <span class="material-symbols-rounded search-icon">search</span>
+        <input type="text" id="searchBox" class="premium-search"
+            placeholder="Quel plat recherchez-vous ? (ex: Tajine, Pizza...)">
+    </div>
+</div>
+
+<!-- Filtres par catégories -->
+<div class="category-filters">
+    <button class="filter-btn active" data-category="all">Tout</button>
+    <?php foreach ($categories as $cat): ?>
+    <button class="filter-btn" data-category="cat-<?= $cat['id'] ?>">
+        <?= htmlspecialchars($cat['nom']) ?>
+    </button>
+    <?php endforeach; ?>
+</div>
+
+<?php if ($_SESSION['user']['role'] == 'admin'): ?>
+<div style="margin-bottom: 2rem;">
+    <button class="btn btn-primary" onclick="toggleForm('addPlatForm')"
+        style="display: flex; align-items: center; gap: 8px;">
+        <span class="material-symbols-rounded">add</span> Ajouter un nouveau plat
+    </button>
+</div>
+
+<!-- Formulaire d'ajout (seulement pour admin) -->
+<div id="addPlatForm" class="card" style="display: none; margin-bottom: 3rem; padding: 2rem;">
+    <h3 style="margin-top:0; display: flex; align-items: center; gap: 8px;">
+        <span class="material-symbols-rounded">auto_awesome</span> Nouveau Chef-d'œuvre
+    </h3>
+    <form action="index.php?page=plats&action=add" method="POST">
+        <div class="form-group">
+            <label>Nom du plat *</label>
+            <input type="text" name="nom" required placeholder="Ex: Tajine d'Agneau aux Pruneaux">
+        </div>
+        <div class="form-group">
+            <label>Description (ingrédients, saveurs...)</label>
+            <textarea name="description" placeholder="Décrivez les saveurs de ce plat..." rows="3"></textarea>
+        </div>
+        <div class="form-row" style="display: flex; gap: 1.5rem;">
+            <div class="form-group" style="flex: 1;">
+                <label>Prix (DH) *</label>
+                <input type="number" step="0.5" name="prix" required min="1" placeholder="0.00">
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label>Catégorie *</label>
+                <select name="categorie_id" required>
+                    <?php foreach ($categories as $cat): ?>
+                    <option value="<?= $cat['id'] ?>">
+                        <?= htmlspecialchars($cat['nom']) ?>
+                    </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 1rem;">
+            <button type="submit" class="btn btn-primary">Publier sur la carte</button>
+            <button type="button" class="btn" style="background: #f1f5f9; color: #64748b;"
+                onclick="toggleForm('addPlatForm')">Annuler</button>
+        </div>
+    </form>
+</div>
+<?php endif; ?>
+
+<div class="menu-grid" id="platsContainer">
+    <?php foreach ($categories as $cat): ?>
+    <section class="menu-category" id="cat-<?= $cat['id'] ?>">
+        <h2 class="category-title" style="border-left: 5px solid <?= $cat['couleur'] ?>;">
+            <?= htmlspecialchars($cat['nom']) ?>
+        </h2>
+
+        <div class="plats-table-container">
+            <table class="premium-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Description</th>
+                        <th>Prix</th>
+                        <?php if ($_SESSION['user']['role'] == 'admin'): ?>
+                        <th>Gestion</th>
+                        <?php endif; ?>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($plats_by_category[$cat['id']] as $plat): ?>
+                    <tr class="plat-row">
+                        <td class="plat-nom">
+                            <strong>
+                                <?= htmlspecialchars($plat['nom']) ?>
+                            </strong>
+                        </td>
+                        <td class="plat-desc">
+                            <?= htmlspecialchars($plat['description']) ?>
+                        </td>
+                        <td class="plat-price">
+                            <?= number_format($plat['prix'], 2) ?> <small>DH</small>
+                        </td>
+                        <?php if ($_SESSION['user']['role'] == 'admin'): ?>
+                        <td class="actions">
+                            <div style="display: flex; gap: 5px;">
+                                <a href="index.php?page=plats&action=edit&id=<?= $plat['id'] ?>" class="btn-icon edit"
+                                    title="Modifier"><span class="material-symbols-rounded">edit</span></a>
+                                <a href="index.php?page=plats&action=delete&id=<?= $plat['id'] ?>"
+                                    onclick="return confirm('Confirmer la suppression de ce plat ?');"
+                                    class="btn-icon delete" title="Supprimer"><span
+                                        class="material-symbols-rounded">delete</span></a>
+                            </div>
+                        </td>
+                        <?php endif; ?>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <?php endforeach; ?>
+</div>
+
+<script src="assets/js/plats.js"></script>

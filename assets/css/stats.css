@@ -1,0 +1,245 @@
+.stats-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-box {
+    background: white;
+    padding: 1.75rem;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(241, 245, 249, 0.8);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+}
+
+.stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+
+.stat-box.today::before {
+    background: linear-gradient(to bottom, #10b981, #34d399);
+}
+
+.stat-box.pending::before {
+    background: linear-gradient(to bottom, #f59e0b, #fbbf24);
+}
+
+/* Enhanced Icon Style */
+.stat-icon {
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+    color: #64748b;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    box-shadow: inset 0 2px 4px 0 rgba(255, 255, 255, 0.8),
+        0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.stat-box:hover .stat-icon {
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    color: #3b82f6;
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+
+.stat-info .label {
+    display: block;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 0.4rem;
+}
+
+.stat-info .value {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.stats-main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .stats-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card Styles */
+.card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(241, 245, 249, 0.8);
+    height: 100%;
+}
+
+.card h3 {
+    margin-bottom: 2rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #1e293b;
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card h3 .material-symbols-rounded {
+    color: #3b82f6;
+    background: #eff6ff;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+/* Charts */
+.bar-row {
+    margin-bottom: 1.5rem;
+}
+
+.bar-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: #475569;
+    display: flex;
+    justify-content: space-between;
+}
+
+.bar-wrapper {
+    background: #f1f5f9;
+    height: 14px;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    /* Changed from visible to hidden for cleaner bars */
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 12px;
+    position: relative;
+    transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Value inside the bar if possible, or floating */
+.bar-value {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    /* Hidden by default, nicer */
+}
+
+/* Show value on hover or just keep it simple */
+.bar-row:hover .bar-wrapper .bar-value {
+    display: block;
+}
+
+/* Alternative value display (next to label) */
+.bar-label::after {
+    content: attr(data-value);
+    /* Requires JS or PHP change, simplifying for now */
+}
+
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.cat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem;
+    background: white;
+    border: 1px solid #f1f5f9;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.cat-item:hover {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.cat-name {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+.cat-value {
+    font-weight: 800;
+    color: #3b82f6;
+    background: #eff6ff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.no-data {
+    text-align: center;
+    color: #94a3b8;
+    padding: 3rem;
+    font-style: italic;
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 2px dashed #e2e8f0;
+}

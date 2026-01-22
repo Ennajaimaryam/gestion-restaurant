@@ -1,0 +1,42 @@
+.order-form-container {
+    background: #ebf8ff;
+    margin-bottom: 2rem;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.row-servi {
+    background-color: #f0fff4 !important;
+}
+
+.row-pret {
+    background-color: #fff5f5 !important;
+    border-left: 5px solid #e53e3e !important;
+}
+
+.badge-status {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.badge-en-attente {
+    background: #feebc8;
+    color: #744210;
+}
+
+.badge-en-preparation {
+    background: #bee3f8;
+    color: #2c5282;
+}
+
+.badge-pret {
+    background: #fed7d7;
+    color: #822727;
+}
+
+.badge-servi {
+    background: #c6f6d5;
+    color: #22543d;
+}

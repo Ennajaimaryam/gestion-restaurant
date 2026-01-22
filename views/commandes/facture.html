@@ -1,0 +1,65 @@
+<div class="page-title">
+    <h2>Facture - Table
+        <?= $table_id ?>
+    </h2>
+    <div>
+        <button onclick="window.print()" class="btn btn-primary no-print">Imprimer</button>
+        <a href="index.php?page=commandes" class="btn btn-primary no-print">Retour aux commandes</a>
+    </div>
+</div>
+
+<style>
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+    }
+</style>
+
+<div style="background: white; padding: 2rem; border: 1px solid #ccc; max-width: 600px; margin: auto;">
+    <h1 style="text-align: center; border-bottom: 2px solid #eee; padding-bottom: 1rem;">Restologia</h1>
+    <p>Date :
+        <?= date('d/m/Y H:i') ?>
+    </p>
+
+    <table style="width: 100%; margin-top: 1rem;">
+        <thead>
+            <tr>
+                <th style="text-align: left;">Plat</th>
+                <th style="text-align: right;">P.U.</th>
+                <th style="text-align: right;">Qté</th>
+                <th style="text-align: right;">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($lignesFacture as $ligne): ?>
+            <tr>
+                <td>
+                    <?= htmlspecialchars($ligne['plat_nom']) ?>
+                </td>
+                <td style="text-align: right;">
+                    <?= number_format($ligne['plat_prix'], 2) ?>
+                </td>
+                <td style="text-align: right;">
+                    <?= $ligne['quantite'] ?>
+                </td>
+                <td style="text-align: right;">
+                    <?= number_format($ligne['plat_prix'] * $ligne['quantite'], 2) ?> DH
+                </td>
+            </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <div style="text-align: right; margin-top: 2rem; font-size: 1.5rem;">
+        <strong>Total à payer :
+            <?= number_format($total, 2) ?> DH
+        </strong>
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="index.php?page=commandes&action=payer&table_id=<?= $table_id ?>"
+            onclick="return confirm('Confirmer le paiement et clôturer la table ?');" class="btn btn-success"
+            style="display: block; width: 100%; box-sizing: border-box; padding: 1rem; font-size: 1.1rem;">Encaisser</a>
+    </div>
+</div>

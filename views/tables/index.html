@@ -1,0 +1,81 @@
+<link rel="stylesheet" href="assets/css/tables.css">
+
+<div class="header-page">
+    <h1><span class="material-symbols-rounded">table_restaurant</span> Gestion des Tables</h1>
+    <?php if ($_SESSION['user']['role'] == 'admin'): ?>
+    <button class="btn btn-primary" onclick="toggleForm('addTableForm')"
+        style="display: flex; align-items: center; gap: 8px;">
+        <span class="material-symbols-rounded">add</span> Ajouter une Table
+    </button>
+    <?php endif; ?>
+</div>
+
+<!-- Formulaire caché par défaut -->
+<div id="addTableForm" class="card" style="display: none; margin-bottom: 20px;">
+    <h2>Ajouter une nouvelle table</h2>
+    <form action="index.php?page=tables&action=add" method="POST" class="form-grid">
+        <div class="form-group">
+            <label>Numéro de table</label>
+            <input type="number" name="numero" required min="1">
+        </div>
+        <div class="form-group">
+            <label>Nombre de places</label>
+            <input type="number" name="places" required min="1">
+        </div>
+        <div style="grid-column: span 2; display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <button type="button" class="btn" onclick="toggleForm('addTableForm')">Annuler</button>
+        </div>
+    </form>
+</div>
+
+<div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+    <?php foreach ($tables as $table): ?>
+    <div class="stat-card" style="border-top: 5px solid <?= $table['border_color'] ?>;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <h3>Table n°
+                <?= $table['numero'] ?>
+            </h3>
+            <span class="badge <?= $table['status_class'] ?>">
+                <?= $table['status_label'] ?>
+            </span>
+        </div>
+        <p>
+            <?= $table['places'] ?> places
+            <?php if ($table['display_status'] == 'reservee'): ?>
+            <?php if (!empty($table['date_reservation'])): ?>
+            <br><span style="color: #ed8936; font-weight: 500; display: flex; align-items: center; gap: 5px;">
+                <span class="material-symbols-rounded" style="font-size: 1rem;">calendar_today</span>
+                <?= date('d/m/Y', strtotime($table['date_reservation'])) ?>
+            </span>
+            <?php endif; ?>
+            <?php if (!empty($table['heure_reservation'])): ?>
+            <br><span style="color: #ed8936; font-weight: 800; display: flex; align-items: center; gap: 5px;">
+                <span class="material-symbols-rounded" style="font-size: 1rem;">schedule</span>
+                <?= date('H:i', strtotime($table['heure_reservation'])) ?>
+            </span>
+            <?php endif; ?>
+            <?php endif; ?>
+        </p>
+
+        <div style="margin-top: 15px; display: flex; flex-wrap: wrap; gap: 5px;">
+            <a href="index.php?page=tables&action=update_status&id=<?= $table['id'] ?>&status=vide" class="btn-small"
+                style="background: #48bb78; color: white;" title="Marquer Libre">L</a>
+            <a href="index.php?page=tables&action=update_status&id=<?= $table['id'] ?>&status=occupee" class="btn-small"
+                style="background: #f56565; color: white;" title="Marquer Occupée">O</a>
+            <a href="#" onclick="promptReservation(<?= $table['id'] ?>, '<?= date('Y-m-d') ?>'); return false;"
+                class="btn-small" style="background: #ed8936; color: white;" title="Marquer Réservée">R</a>
+
+            <?php if ($_SESSION['user']['role'] == 'admin'): ?>
+            <a href="index.php?page=tables&action=delete&id=<?= $table['id'] ?>" class="btn-small"
+                style="background: #ccc; display: flex; align-items: center; justify-content: center; padding: 5px;"
+                onclick="return confirm('Supprimer cette table ?')">
+                <span class="material-symbols-rounded" style="font-size: 1.2rem;">delete</span>
+            </a>
+            <?php endif; ?>
+        </div>
+    </div>
+    <?php endforeach; ?>
+</div>
+
+<script src="assets/js/tables.js"></script>

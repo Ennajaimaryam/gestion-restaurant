@@ -1,0 +1,53 @@
+/* Styles spécifiques à la Gestion des Tables */
+
+.btn-small {
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: bold;
+    /* Neutral default style */
+    background: #e2e8f0;
+    color: #4a5568;
+    border: 1px solid #cbd5e0;
+    transition: all 0.2s;
+}
+
+.btn-small:hover {
+    background: #cbd5e0;
+    color: #2d3748;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.status-success {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.status-error {
+    background: #fed7d7;
+    color: #822727;
+}
+
+.status-warning {
+    background: #feebc8;
+    color: #744210;
+}
+
+.status-neutral {
+    background: #edf2f7;
+    color: #2d3748;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 20px;
+}

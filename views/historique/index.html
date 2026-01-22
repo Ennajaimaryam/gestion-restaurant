@@ -1,0 +1,42 @@
+<div class="page-title">
+    <h2>Historique des Commandes Payées</h2>
+</div>
+
+<?php if (empty($historique)): ?>
+    <p style="text-align: center; padding: 2rem; color: #718096;">
+        Aucune commande payée pour le moment.
+    </p>
+<?php else: ?>
+    <table>
+        <thead>
+            <tr>
+                <th>Date & Heure</th>
+                <th>Table</th>
+                <th>Plat</th>
+                <th>Qté</th>
+                <th>Prix Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($historique as $cmd): ?>
+                <tr>
+                    <td>
+                        <?= date('d/m/Y H:i', strtotime($cmd['date_creation'])) ?>
+                    </td>
+                    <td><strong>Table
+                            <?= $cmd['table_numero'] ?>
+                        </strong></td>
+                    <td>
+                        <?= htmlspecialchars($cmd['plat_nom']) ?>
+                    </td>
+                    <td>
+                        <?= $cmd['quantite'] ?>
+                    </td>
+                    <td>
+                        <?= number_format($cmd['plat_prix'] * $cmd['quantite'], 2) ?> DH
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>

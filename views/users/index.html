@@ -1,0 +1,87 @@
+<h1><span class="material-symbols-rounded">group</span> Gestion des Utilisateurs</h1>
+
+<!-- Bouton pour afficher le formulaire -->
+<div style="margin-bottom: 1rem;">
+    <button class="btn btn-primary" onclick="toggleForm('addUserForm')"
+        style="display: flex; align-items: center; gap: 8px;">
+        <span class="material-symbols-rounded">person_add</span> Nouvel Utilisateur
+    </button>
+</div>
+
+<!-- Formulaire d'ajout (Caché par défaut) -->
+<div id="addUserForm"
+    style="display: none; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 2rem;">
+    <h3 style="margin-top: 0; color: #2c5282;">Ajouter un nouvel utilisateur</h3>
+    <form action="index.php?page=users&action=add" method="POST"
+        style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+        <div class="form-group" style="flex: 1; min-width: 200px;">
+            <label>Nom Complet</label>
+            <input type="text" name="nom_complet" placeholder="Ex: Chef Karim" required>
+        </div>
+        <div class="form-group" style="flex: 1; min-width: 150px;">
+            <label>Identifiant</label>
+            <input type="text" name="username" placeholder="Login" required>
+        </div>
+        <div class="form-group" style="flex: 1; min-width: 150px;">
+            <label>Mot de passe</label>
+            <input type="password" name="password" placeholder="******" required>
+        </div>
+        <div class="form-group" style="flex: 1; min-width: 150px;">
+            <label>Rôle</label>
+            <select name="role" required>
+                <option value="serveur">Serveur (Service)</option>
+                <option value="chef">Chef (Cuisine & Stock)</option>
+                <option value="admin">Admin (Direction)</option>
+            </select>
+        </div>
+        <div class="form-group" style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary" style="height: 42px;">+ Créer</button>
+            <button type="button" class="btn" style="height: 42px;" onclick="toggleForm('addUserForm')">Annuler</button>
+        </div>
+    </form>
+</div>
+
+<!-- Liste des utilisateurs -->
+<h3>Équipe Actuelle</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Nom Complet</th>
+            <th>Identifiant</th>
+            <th>Rôle</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($users as $u): ?>
+        <tr>
+            <td>
+                <strong>
+                    <?= htmlspecialchars($u['nom_complet']) ?>
+                </strong>
+                <?php if ($u['id'] == $_SESSION['user']['id']): ?>
+                <span style="color:green; font-size: 0.8em;">(Vous)</span>
+                <?php endif; ?>
+            </td>
+            <td>
+                <?= htmlspecialchars($u['username']) ?>
+            </td>
+            <td>
+                <span class="badge-role badge-<?= $u['role'] ?>">
+                    <?= ucfirst($u['role']) ?>
+                </span>
+            </td>
+            <td>
+                <?php if ($u['username'] != 'admin' && $u['id'] != $_SESSION['user']['id']): ?>
+                <a href="index.php?page=users&action=delete&id=<?= $u['id'] ?>"
+                    onclick="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');"
+                    class="btn btn-danger btn-sm" style="display: flex; align-items: center; gap: 5px;">
+                    <span class="material-symbols-rounded" style="font-size: 1.1rem;">delete</span> Supprimer</a>
+                <?php else: ?>
+                <span style="color:#cbd5e0;">-</span>
+                <?php endif; ?>
+            </td>
+        </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

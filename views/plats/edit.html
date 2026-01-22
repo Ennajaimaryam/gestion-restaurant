@@ -1,0 +1,35 @@
+<div class="page-title">
+    <h2>Modifier un plat</h2>
+    <a href="index.php?page=plats" class="btn btn-primary">Retour à la carte</a>
+</div>
+
+<form action="index.php?page=plats&action=edit&id=<?= $plat['id'] ?>" method="POST" style="max-width: 600px;">
+    <div class="form-group">
+        <label>Nom du plat *</label>
+        <input type="text" name="nom" value="<?= htmlspecialchars($plat['nom']) ?>" required>
+    </div>
+    <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" rows="4"><?= htmlspecialchars($plat['description']) ?></textarea>
+    </div>
+    <div style="display: flex; gap: 10px;">
+        <div class="form-group" style="flex: 1;">
+            <label>Prix (DH) *</label>
+            <input type="number" step="0.5" name="prix" value="<?= $plat['prix'] ?>" required min="1">
+        </div>
+        <div class="form-group" style="flex: 1;">
+            <label>Catégorie *</label>
+            <select name="categorie_id" required>
+                <?php foreach ($categories as $cat): ?>
+                <option value="<?= $cat['id'] ?>" <?=$cat['id']==$plat['categorie_id'] ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($cat['nom']) ?>
+                </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+    </div>
+    <div style="display: flex; gap: 10px;">
+        <button type="submit" class="btn btn-success">Enregistrer</button>
+        <a href="index.php?page=plats" class="btn" style="background:#718096; color:white;">Annuler</a>
+    </div>
+</form>

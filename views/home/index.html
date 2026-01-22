@@ -1,0 +1,95 @@
+<link rel="stylesheet" href="assets/css/home.css">
+
+<div class="welcome-section">
+    <div class="welcome-header">
+        <h1>Bienvenue chez <span class="brand-name">Restologia</span></h1>
+        <p class="subtitle">Gestion intelligente de votre restaurant</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Widget Pointage -->
+        <div class="dashboard-card pointage-card">
+            <div class="card-icon"><span class="material-symbols-rounded">schedule</span></div>
+            <h3>Mon Pointage</h3>
+            <p class="date-today">
+                <?= date('l d F Y') ?>
+            </p>
+
+            <div class="pointage-actions">
+                <?php if (!$pointage_du_jour || $pointage_du_jour['heure_sortie']): ?>
+                <?php if (isset($pointage_du_jour['heure_sortie'])): ?>
+                <div class="status-msg completed">
+                    <p><span class="material-symbols-rounded" style="vertical-align: middle;">check_circle</span>
+                        Session précédente terminée</p>
+                    <div class="time-summary">
+                        <span>
+                            <?= $pointage_du_jour['heure_entree'] ?> -
+                            <?= $pointage_du_jour['heure_sortie'] ?>
+                        </span>
+                    </div>
+                </div>
+                <?php else: ?>
+                <div class="status-msg">Prêt pour votre journée ?</div>
+                <?php endif; ?>
+
+                <a href="index.php?page=pointage&action=entree" class="btn btn-pointage btn-in"
+                    style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span class="material-symbols-rounded">play_arrow</span> Pointer Nouvelle Entrée
+                </a>
+                <?php else: ?>
+                <div class="status-msg success">En poste depuis :
+                    <strong>
+                        <?= $pointage_du_jour['heure_entree'] ?>
+                    </strong>
+                </div>
+                <a href="index.php?page=pointage&action=sortie" class="btn btn-pointage btn-out"
+                    style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span class="material-symbols-rounded">stop</span> Pointer Sortie
+                </a>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <!-- Widget Accès Rapide -->
+        <div class="dashboard-card quick-access">
+            <div class="card-icon"><span class="material-symbols-rounded">bolt</span></div>
+            <h3>Actions Rapides</h3>
+            <div class="btn-group-vertical">
+                <a href="index.php?page=commandes" class="btn btn-primary-outline">Prise de commande</a>
+                <a href="index.php?page=plats" class="btn btn-success-outline">Voir la Carte</a>
+            </div>
+        </div>
+
+        <!-- Widget Stats -->
+        <div class="dashboard-card stats-card">
+            <div class="card-icon"><span class="material-symbols-rounded">monitoring</span></div>
+            <h3>Aperçu Rapide</h3>
+            <div class="stat-highlight">
+                <span class="label">Chiffre d'Affaires</span>
+                <span class="value">
+                    <?= number_format($caTotal, 2) ?> DH
+                </span>
+            </div>
+        </div>
+
+        <!-- Widget Profil -->
+        <div class="dashboard-card profile-card">
+            <div class="card-icon"><span class="material-symbols-rounded">person</span></div>
+            <h3>Mon Profil</h3>
+            <form action="index.php?page=login&action=profile" method="POST" style="text-align: left;">
+                <div class="form-group">
+                    <label style="font-size: 0.8rem; color: #718096;">Identifiant</label>
+                    <input type="text" name="username" value="<?= htmlspecialchars($_SESSION['user']['username']) ?>"
+                        required style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                </div>
+                <div class="form-group" style="margin-top: 10px;">
+                    <label style="font-size: 0.8rem; color: #718096;">Nouveau mot de passe</label>
+                    <input type="password" name="password" placeholder="••••••••" required
+                        style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                </div>
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; margin-top: 15px; background: #2b6cb0;">Mettre à jour</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,85 @@
+<link rel="stylesheet" href="assets/css/pointage.css">
+
+<div class="header-page">
+    <h1><span class="material-symbols-rounded">history</span> Historique de Pointage</h1>
+    <p>Suivi des entrées et sorties du personnel</p>
+</div>
+
+<div class="card history-card" style="margin-top: 30px;">
+    <div class="card-header">
+        <div class="header-info">
+            <h2><span class="material-symbols-rounded">analytics</span> Registre des Emplois du Temps</h2>
+            <p>Liste complète des sessions de travail</p>
+        </div>
+        <div class="header-actions">
+            <!-- On pourrait ajouter un bouton d'export ici plus tard -->
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Employé</th>
+                    <th>Entrée</th>
+                    <th>Sortie</th>
+                    <th>Temps de travail</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php while ($p = mysqli_fetch_assoc($liste_pointages)): ?>
+                <?php
+                    $duree = "-";
+                    if ($p['heure_entree'] && $p['heure_sortie']) {
+                        $t1 = strtotime($p['heure_entree']);
+                        $t2 = strtotime($p['heure_sortie']);
+                        $diff = $t2 - $t1;
+                        $heures = floor($diff / 3600);
+                        $minutes = floor(($diff % 3600) / 60);
+                        $duree = $heures . "h " . $minutes . "min";
+                    }
+                    ?>
+                <tr>
+                    <td class="td-date">
+                        <span class="date-badge">
+                            <?= date('d/m/Y', strtotime($p['date_pointage'])) ?>
+                        </span>
+                    </td>
+                    <td class="td-user">
+                        <div class="user-cell">
+                            <div class="user-avatar">
+                                <?= strtoupper(substr($p['nom_complet'] ?: $p['username'], 0, 1)) ?>
+                            </div>
+                            <div class="user-name">
+                                <?= htmlspecialchars($p['nom_complet'] ?: $p['username']) ?>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="time-badge in">
+                            <span class="material-symbols-rounded" style="font-size: 1.1rem;">login</span>
+                            <?= $p['heure_entree'] ?>
+                        </span>
+                    </td>
+                    <td>
+                        <?php if ($p['heure_sortie']): ?>
+                        <span class="time-badge out">
+                            <span class="material-symbols-rounded" style="font-size: 1.1rem;">logout</span>
+                            <?= $p['heure_sortie'] ?>
+                        </span>
+                        <?php else: ?>
+                        <span class="badge badge-warning">En cours...</span>
+                        <?php endif; ?>
+                    </td>
+                    <td>
+                        <span class="duration-badge">
+                            <?= $duree ?>
+                        </span>
+                    </td>
+                </tr>
+                <?php endwhile; ?>
+            </tbody>
+        </table>
+    </div>
+</div>

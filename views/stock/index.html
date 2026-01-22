@@ -1,0 +1,159 @@
+<link rel="stylesheet" href="assets/css/stock.css">
+
+<div class="header-page">
+    <h1><span class="material-symbols-rounded">inventory_2</span> Gestion des Stocks & Fournisseurs</h1>
+    <p>Gérez vos ingrédients et vos relations fournisseurs</p>
+</div>
+
+<?php if (!empty($alertes_stock)): ?>
+<div class="alert-stock-top">
+    <div class="alert-icon"><span class="material-symbols-rounded">warning</span></div>
+    <div class="alert-content">
+        <strong>Attention : Stock critique !</strong>
+        <ul>
+            <?php foreach ($alertes_stock as $ing): ?>
+            <li>
+                <?= htmlspecialchars($ing['nom']) ?> :
+                <span class="bad-stock">
+                    <?= $ing['quantite_stock'] ?>
+                    <?= $ing['unite'] ?>
+                </span>
+                (Seuil :
+                <?= $ing['stock_alerte'] ?>)
+            </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+</div>
+<?php endif; ?>
+
+<div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+
+    <!-- Colonne Gauche : Ingrédients -->
+    <div style="flex: 2; min-width: 300px;">
+        <h3>Stock Ingrédients</h3>
+
+        <button class="btn btn-success btn-sm" onclick="toggleForm('addIngredientForm')"
+            style="margin-bottom: 1rem; display: flex; align-items: center; gap: 5px;">
+            <span class="material-symbols-rounded">add</span> Nouvel Ingrédient
+        </button>
+
+        <form id="addIngredientForm" action="index.php?page=stock" method="POST"
+            style="display: none; background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 2rem;">
+            <input type="hidden" name="add_ingredient" value="1">
+            <div class="form-group">
+                <input type="text" name="nom" placeholder="Nom ingrédient" required>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <input type="number" step="0.1" name="quantite" placeholder="Quantité" required style="flex:1">
+                <select name="unite" style="flex:1">
+                    <option value="kg">kg</option>
+                    <option value="l">L</option>
+                    <option value="pièces">pièces</option>
+                </select>
+                <input type="number" step="0.1" name="stock_alerte" placeholder="Seuil d'alerte" required style="flex:1"
+                    title="Alerte quand le stock descend en dessous de ce seuil">
+            </div>
+            <div class="form-group" style="margin-top:10px;">
+                <select name="fournisseur_id" required>
+                    <option value="">-- Choisir Fournisseur --</option>
+                    <?php foreach ($fournisseurs as $f): ?>
+                    <option value="<?= $f['id'] ?>">
+                        <?= htmlspecialchars($f['nom']) ?>
+                    </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div style="margin-top: 10px; display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-success btn-sm">Ajouter Stock</button>
+                <button type="button" class="btn btn-sm" onclick="toggleForm('addIngredientForm')">Annuler</button>
+            </div>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ingrédient</th>
+                    <th>Stock</th>
+                    <th>Alerte</th>
+                    <th>Fournisseur</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($ingredients as $ing): ?>
+                <tr>
+                    <td>
+                        <?= htmlspecialchars($ing['nom']) ?>
+                    </td>
+                    <td
+                        style="<?= ($ing['quantite_stock'] <= $ing['stock_alerte']) ? 'color: #e53e3e; font-weight: bold;' : '' ?>">
+                        <?= $ing['quantite_stock'] . ' ' . $ing['unite'] ?>
+                        <?php if ($ing['quantite_stock'] <= $ing['stock_alerte']): ?>
+                        <span title="Stock bas !" style="cursor:help; color: #e53e3e;"><span
+                                class="material-symbols-rounded"
+                                style="font-size: 1rem; vertical-align: middle;">warning</span></span>
+                        <?php endif; ?>
+                    </td>
+                    <td>
+                        <?= $ing['stock_alerte'] . ' ' . $ing['unite'] ?>
+                    </td>
+                    <td>
+                        <?= htmlspecialchars($ing['fournisseur_nom']) ?>
+                    </td>
+                    <td>
+                        <a href="index.php?page=stock&action=delete_ingredient&id=<?= $ing['id'] ?>"
+                            class="btn btn-danger btn-sm"
+                            style="display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0;">
+                            <span class="material-symbols-rounded" style="font-size: 1.2rem;">delete</span>
+                        </a>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Colonne Droite : Fournisseurs -->
+    <div style="flex: 1; min-width: 300px;">
+        <h3>Fournisseurs</h3>
+
+        <button class="btn btn-primary btn-sm" onclick="toggleForm('addSupplierForm')"
+            style="margin-bottom: 1rem; display: flex; align-items: center; gap: 5px;">
+            <span class="material-symbols-rounded">person_add</span> Nouveau Fournisseur
+        </button>
+
+        <form id="addSupplierForm" action="index.php?page=stock" method="POST"
+            style="display: none; background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 1rem;">
+            <input type="hidden" name="add_fournisseur" value="1">
+            <div class="form-group">
+                <input type="text" name="nom" placeholder="Nom entreprise" required>
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" placeholder="Email">
+            </div>
+            <div class="form-group">
+                <input type="text" name="telephone" placeholder="Téléphone">
+            </div>
+            <div style="margin-top: 10px; display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary btn-sm">Nouveau Fournisseur</button>
+                <button type="button" class="btn btn-sm" onclick="toggleForm('addSupplierForm')">Annuler</button>
+            </div>
+        </form>
+
+        <ul style="list-style: none; padding: 0;">
+            <?php foreach ($fournisseurs as $f): ?>
+            <li class="supplier-list-item">
+                <strong>
+                    <?= htmlspecialchars($f['nom']) ?>
+                </strong><br>
+                <small>
+                    <?= htmlspecialchars($f['email']) ?> -
+                    <?= htmlspecialchars($f['telephone']) ?>
+                </small>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+
+</div>

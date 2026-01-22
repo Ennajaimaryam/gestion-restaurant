@@ -1,0 +1,122 @@
+<link rel="stylesheet" href="assets/css/commandes.css">
+
+<div class="page-title">
+    <h2>Prise de Commande</h2>
+</div>
+
+<?php if ($_SESSION['user']['role'] != 'chef'): ?>
+<!-- Bouton pour afficher le formulaire -->
+<div style="margin-bottom: 1rem;">
+    <button class="btn btn-primary" onclick="toggleForm('newOrderForm')"
+        style="display: flex; align-items: center; gap: 8px;">
+        <span class="material-symbols-rounded">add</span> Nouvelle Commande
+    </button>
+</div>
+
+<!-- Formulaire Nouvelle Commande (Caché par défaut) -->
+<form id="newOrderForm" action="index.php?page=commandes&action=create" method="POST" style="display: none;"
+    class="order-form-container">
+    <h3>Nouvelle Commande</h3>
+    <div style="display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap;">
+        <div class="form-group" style="flex: 1; min-width: 150px;">
+            <label>Table</label>
+            <select name="table_id" required>
+                <?php foreach ($tables as $t): ?>
+                <option value="<?= $t['id'] ?>">Table
+                    <?= $t['numero'] ?> (
+                    <?= $t['places'] ?> pl.) -
+                    <?= $t['statut'] ?>
+                </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div class="form-group" style="flex: 2; min-width: 250px;">
+            <label>Plat</label>
+            <select name="plat_id" required>
+                <?php foreach ($plats as $p): ?>
+                <option value="<?= $p['id'] ?>">
+                    <?= htmlspecialchars($p['nom']) ?> (
+                    <?= $p['prix'] ?> DH)
+                </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div class="form-group" style="width: 100px;">
+            <label>Qté</label>
+            <input type="number" name="quantite" value="1" min="1" required>
+        </div>
+        <div style="width: 100%; margin-top: 10px; display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-success">Envoyer en cuisine</button>
+            <button type="button" class="btn" onclick="toggleForm('newOrderForm')">Annuler</button>
+        </div>
+    </div>
+</form>
+<?php endif; ?>
+
+<h3>Suivi des Commandes en cours</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Heure</th>
+            <th>Table</th>
+            <th>Plat</th>
+            <th>Qté</th>
+            <th>Statut</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($commandes as $c): ?>
+        <?php if ($c['statut'] != 'paye'): ?>
+        <tr class="<?= $c['statut'] == 'servi' ? 'row-servi' : ($c['statut'] == 'pret' ? 'row-pret' : '') ?>">
+            <td>
+                <?= date('H:i', strtotime($c['date_creation'])) ?>
+            </td>
+            <td><strong>Table
+                    <?= $c['table_numero'] ?>
+                </strong></td>
+            <td>
+                <?= htmlspecialchars($c['plat_nom']) ?>
+            </td>
+            <td>
+                <?= $c['quantite'] ?>
+            </td>
+            <td>
+                <span class="badge-status <?= $c['status_class'] ?>">
+                    <?= $c['status_label'] ?>
+                </span>
+            </td>
+            <td class="actions">
+            <td class="actions">
+                <?php if ($_SESSION['user']['role'] == 'chef'): ?>
+                <?php if ($c['statut'] == 'en_attente'): ?>
+                <a href="index.php?page=commandes&action=preparer&id=<?= $c['id'] ?>" class="btn btn-primary btn-sm"
+                    style="background:#4299e1; display: flex; align-items: center; gap: 5px;">
+                    <span class="material-symbols-rounded" style="font-size: 1.1rem;">soup_kitchen</span> Préparer</a>
+                <?php elseif ($c['statut'] == 'en_preparation'): ?>
+                <a href="index.php?page=commandes&action=pret&id=<?= $c['id'] ?>" class="btn btn-primary btn-sm"
+                    style="background:#e53e3e; display: flex; align-items: center; gap: 5px;">
+                    <span class="material-symbols-rounded" style="font-size: 1.1rem;">check_circle</span> Prêt !</a>
+                <?php endif; ?>
+                <?php endif; ?>
+
+                <?php if ($_SESSION['user']['role'] == 'serveur' || $_SESSION['user']['role'] == 'admin'): ?>
+                <?php if ($c['statut'] == 'pret'): ?>
+                <a href="index.php?page=commandes&action=servir&id=<?= $c['id'] ?>" class="btn btn-success btn-sm"
+                    style="display: flex; align-items: center; gap: 5px;">
+                    <span class="material-symbols-rounded" style="font-size: 1.1rem;">directions_run</span> Servir</a>
+                <?php endif; ?>
+
+                <?php if ($c['statut'] == 'servi'): ?>
+                <a href="index.php?page=commandes&action=facture&table_id=<?= $c['table_id'] ?>"
+                    class="btn btn-secondary btn-sm"
+                    style="background:#718096; color:white; display: flex; align-items: center; gap: 5px;">
+                    <span class="material-symbols-rounded" style="font-size: 1.1rem;">receipt_long</span> Facture</a>
+                <?php endif; ?>
+                <?php endif; ?>
+            </td>
+        </tr>
+        <?php endif; ?>
+        <?php endforeach; ?>
+    </tbody>
+</table>

@@ -1,0 +1,107 @@
+<link rel="stylesheet" href="assets/css/stats.css">
+
+<div class="header-page">
+    <h1><span class="material-symbols-rounded">analytics</span> Tableau de Bord Analytique</h1>
+    <p>Suivez les performances de votre établissement en temps réel</p>
+</div>
+
+<!-- Rapports Flash / Key Metrics -->
+<div class="stats-overview">
+    <div class="stat-box">
+        <span class="stat-icon"><span class="material-symbols-rounded">payments</span></span>
+        <div class="stat-info">
+            <span class="label">CA TOTAL (Ventes Libérées)</span>
+            <span class="value">
+                <?= number_format($caTotal, 2) ?> DH
+            </span>
+        </div>
+    </div>
+
+    <div class="stat-box today">
+        <span class="stat-icon"><span class="material-symbols-rounded">calendar_today</span></span>
+        <div class="stat-info">
+            <span class="label">CA AUJOURD'HUI</span>
+            <span class="value">
+                <?= number_format($caJour, 2) ?> DH
+            </span>
+        </div>
+    </div>
+
+    <div class="stat-box pending">
+        <span class="stat-icon"><span class="material-symbols-rounded">restaurant</span></span>
+        <div class="stat-info">
+            <span class="label">EN CUISINE...</span>
+            <span class="value">
+                <?= $commandesEnCours ?>
+            </span>
+        </div>
+    </div>
+
+    <div class="stat-box">
+        <span class="stat-icon"><span class="material-symbols-rounded">groups</span></span>
+        <div class="stat-info">
+            <span class="label">COMMANDES RÉALISÉES</span>
+            <span class="value">
+                <?= $nbCommandesJour ?>
+            </span>
+        </div>
+    </div>
+
+    <div class="stat-box">
+        <span class="stat-icon"><span class="material-symbols-rounded">sell</span></span>
+        <div class="stat-info">
+            <span class="label">PANIER MOYEN</span>
+            <span class="value">
+                <?= number_format($panierMoyen, 2) ?> DH
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="stats-main-grid">
+    <!-- TOP PLATS -->
+    <div class="card">
+        <h3><span class="material-symbols-rounded">trending_up</span> Top 5 - Plats les plus populaires</h3>
+        <div class="chart-container">
+            <?php if (empty($topPlats)): ?>
+            <p class="no-data">Aucune vente enregistrée pour le moment.</p>
+            <?php else: ?>
+            <?php foreach ($topPlats as $plat): ?>
+            <div class="bar-row">
+                <div class="bar-label">
+                    <?= htmlspecialchars($plat['nom']) ?>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar-fill" style="width: <?= $plat['width'] ?>%; background: <?= $plat['color'] ?>;">
+                        <span class="bar-value">
+                            <?= $plat['total_ventes'] ?>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <!-- CA PAR CATEGORIE -->
+    <div class="card">
+        <h3><span class="material-symbols-rounded">category</span> Répartition par Catégorie (CA)</h3>
+        <div class="category-list">
+            <?php if (empty($statsCategories)): ?>
+            <p class="no-data">Données insuffisantes.</p>
+            <?php else: ?>
+            <?php foreach ($statsCategories as $cat): ?>
+            <div class="cat-item">
+                <span class="cat-name">
+                    <?= htmlspecialchars($cat['categorie']) ?>
+                </span>
+                <span class="cat-value">
+                    <?= number_format($cat['total_ca'], 2) ?> DH
+                </span>
+            </div>
+            <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
